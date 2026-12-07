@@ -426,11 +426,16 @@ $Getopt::EX::Loader::debug = 1 if $ENV{DEBUG_GETOPTEX};
 my  @ORIG_ARGV =
     @ARGV = map { utf8::is_utf8($_) ? $_ : decode('utf8', $_) } @ARGV;
 
-## ~/.greplerc
+## startup file: ~/.config/greple/greplerc, ~/.config/greplerc or
+## ~/.greplerc, found by Getopt::EX (only ~/.greplerc before it could)
 unless ((@ARGV and $ARGV[0] eq "--norc" and shift)
 	or
 	($ENV{GREPLE_NORC}) ) {
-    $rcloader->load(FILE => "$ENV{HOME}/.greplerc");
+    if (defined &Getopt::EX::Loader::find_rcfile) {
+	$rcloader->configure(PROGRAM => 'greple');
+    } else {
+	$rcloader->load(FILE => "$ENV{HOME}/.greplerc");
+    }
 }
 
 ## modules
