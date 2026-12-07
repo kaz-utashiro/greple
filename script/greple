@@ -1738,8 +1738,9 @@ region can be used.
 =head2 MODULE AND CUSTOMIZATION
 
 
-User can define default and original options in F<~/.greplerc>.  Next
-example enables colored output always, and define new option using
+User can define default and original options in the startup file,
+F<~/.config/greple/greplerc> (see L</ENVIRONMENT and STARTUP FILE>).
+Next example enables colored output always, and define new option using
 macro processing.
 
     option default --color=always
@@ -1948,7 +1949,7 @@ If the pattern starts with ampersand (C<&>), it is treated as a
 function, and the function is called instead of searching pattern.
 Function call interface is the same as the one for block/region options.
 
-If you have a definition of I<odd_line> function in your F<.greplerc>,
+If you have a definition of I<odd_line> function in your startup file,
 which is described in this manual later, you can print odd number
 lines like this:
 
@@ -2833,7 +2834,7 @@ If the pattern name begins by ampersand (&) character, it is treated
 as a name of subroutine which returns a list of blocks.  Using this
 option, user can use arbitrary function to determine from what part of
 the text they want to search.  User defined function can be defined in
-F<.greplerc> file or by module option.
+the startup file or by module option.
 
 =item B<--include>=I<pattern>
 
@@ -2959,8 +2960,8 @@ pass-phrase is asked for each file.  If you want to input pass-phrase
 only once to find from multiple files, use C<-Mpgp> module.
 
 If the filter starts with C<&>, perl subroutine is called instead of
-external command.  You can define the subroutine in F<.greplerc> or
-modules.  B<Greple> simply call the subroutine, so it should be
+external command.  You can define the subroutine in the startup file
+or modules.  B<Greple> simply call the subroutine, so it should be
 responsible for process control.  It may have to use C<POSIX::_exit()>
 to avoid executing an C<END> block on exit or calling destructor on
 the object.
@@ -2982,8 +2983,8 @@ number for each file.
     greple --of 'cat -n' string file1 file2 ...
 
 If the filter starts with C<&>, perl subroutine is called instead of
-external command.  You can define the subroutine in F<.greplerc> or
-modules.
+external command.  You can define the subroutine in the startup file
+or modules.
 
 Output filter command is executed only when matched string exists to
 avoid invoking many unnecessary processes.  No effect for option
@@ -3100,7 +3101,7 @@ C<FILELABEL> parameter is not given exceptionally.
 
 Specify user defined function executed before data print.  Text to be
 printed is replaced by the result of the function.  Arbitrary function
-can be defined in F<.greplerc> file or module.  Matched data is placed
+can be defined in the startup file or module.  Matched data is placed
 in variable C<$_>.  Filename is passed by C<&FILELABEL> key, as
 described later.
 
@@ -3144,7 +3145,7 @@ simply becomes:
 
     function(key1 => 1, key2 => "val2")
 
-The function can be defined in F<.greplerc> or modules.  Assign the
+The function can be defined in the startup file or modules.  Assign the
 arguments into hash, then you can access argument list as member of
 the hash.  It's safe to delete FILELABEL key if you expect random
 parameter is given.  Content of the target file can be accessed by
@@ -3200,7 +3201,7 @@ Show module file path.  Use with C<-M> option.
 
 =item B<--norc>
 
-Do not read startup file: F<~/.greplerc>.  This option has to be
+Do not read the startup file (see L</ENVIRONMENT and STARTUP FILE>).  This option has to be
 placed before any other options including C<-M> module options.
 Setting C<GREPLE_NORC> environment has the same effect.
 
@@ -3354,7 +3355,13 @@ are inserted before command line options.
 
 =item B<GREPLE_NORC>
 
-If set non-empty string, startup file F<~/.greplerc> is not processed.
+If set non-empty string, the startup file is not processed.
+
+=item B<GETOPTEX_NO_USER_SETTINGS>
+
+The startup file is not processed either when this variable has
+C<greple> in it, or is C<1> or C<*>.  See
+L<Getopt::EX::Long/ENVIRONMENT>.
 
 =item B<GREPLE_PARALLEL_THRESHOLD>
 
@@ -3376,8 +3383,14 @@ disabled.  See L<https://no-color.org/>.
 
 =back
 
-Before starting execution, B<greple> reads the file named F<.greplerc>
-on user's home directory.  Following directives can be used.
+Before starting execution, B<greple> reads the startup file:
+
+    ~/.config/greple/greplerc
+
+When it does not exist, F<~/.config/greplerc> or F<~/.greplerc> is
+read instead, the first one found.  F<~/.config> is
+C<$XDG_CONFIG_HOME> when it is set.  Following directives can be
+used.
 
 =over 7
 
@@ -3475,7 +3488,7 @@ Environment variable substitution is done for string specified by
 C<option> and C<define> directives.  Use Perl syntax B<$ENV{NAME}> for
 this purpose.  You can use this to make a portable module.
 
-When B<greple> found C<__PERL__> line in F<.greplerc> file, the rest
+When B<greple> found C<__PERL__> line in the startup file, the rest
 of the file is evaluated as a Perl program.  You can define your own
 subroutines which can be used by C<--inside>/C<--outside>,
 C<--include>/C<--exclude>, C<--block> options.
@@ -3485,7 +3498,7 @@ variable C<$_>.  Expected response from the subroutine is the list of
 array references, which is made up by start and end offset pairs.
 
 For example, suppose that the following function is defined in your
-F<.greplerc> file.  Start and end offset for each pattern match can be
+startup file.  Start and end offset for each pattern match can be
 taken as array element C<$-[0]> and C<$+[0]>.
 
     __PERL__
@@ -3515,7 +3528,7 @@ options in the form of B<-M>I<module>.  However, it also can be
 specified at the beginning of option expansion.
 
 If the package name is declared properly, C<__DATA__> section in the
-module file will be interpreted same as F<.greplerc> file content.  So
+module file will be interpreted same as the startup file content.  So
 you can declare the module specific options there.  Functions declared
 in the module can be used from those options, it makes highly
 expandable option/programming interaction possible.

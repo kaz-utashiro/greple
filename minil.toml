@@ -13,3 +13,6 @@ branch = "master"
 os = [
     "MSWin32",
 ]
+
+[FileGatherer]
+exclude_match = [ '^\.superpowers/' ]
