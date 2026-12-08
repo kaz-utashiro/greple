@@ -527,14 +527,6 @@ if ($opt_man or $opt_show or $opt_path) {
     die;
 }
 
-sub default_module {
-    my $mod = shift;
-    my $module = $mod->module;
-    return 1 if $module =~ /\b \.greplerc $/x;
-    return 1 if $module =~ /\b default $/x;
-    return 0;
-}
-
 ## setup file encoding
 if (@opt_icode) {
     @opt_icode = map { split /[,\s]+/ } @opt_icode;
@@ -3201,8 +3193,9 @@ Show module file path.  Use with C<-M> option.
 
 =item B<--norc>
 
-Do not read the startup file (see L</ENVIRONMENT and STARTUP FILE>).  This option has to be
-placed before any other options including C<-M> module options.
+Do not read the startup file (see L</ENVIRONMENT and STARTUP FILE>).
+This option has to be placed before any other options including
+C<-M> module options.
 Setting C<GREPLE_NORC> environment has the same effect.
 
 =begin comment
@@ -3359,8 +3352,8 @@ If set non-empty string, the startup file is not processed.
 
 =item B<GETOPTEX_NO_USER_SETTINGS>
 
-The startup file is not processed either when this variable has
-C<greple> in it, or is C<1> or C<*>.  See
+The startup file is not processed either when this variable names
+C<greple> in its list of program names, or is C<1> or C<*>.  See
 L<Getopt::EX::Long/ENVIRONMENT>.
 
 =item B<GREPLE_PARALLEL_THRESHOLD>
@@ -3389,8 +3382,8 @@ Before starting execution, B<greple> reads the startup file:
 
 When it does not exist, F<~/.config/greplerc> or F<~/.greplerc> is
 read instead, the first one found.  F<~/.config> is
-C<$XDG_CONFIG_HOME> when it is set.  Following directives can be
-used.
+C<$XDG_CONFIG_HOME> when it is set and not empty.  Following
+directives can be used.
 
 =over 7
 

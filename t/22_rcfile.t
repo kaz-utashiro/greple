@@ -41,6 +41,10 @@ like(run('fox t/SAMPLE.txt')->stdout, $line, 'no startup file');
 put("$home/.greplerc", "option default -l\n");
 like(run('fox t/SAMPLE.txt')->stdout, $name, '~/.greplerc');
 
+put("$xdg/greplerc", "option default -c\n");
+like(run('fox t/SAMPLE.txt')->stdout, $count, '~/.config/greplerc over ~/.greplerc');
+unlink "$xdg/greplerc";
+
 put("$xdg/greple/greplerc", "option default -c\n");
 like(run('fox t/SAMPLE.txt')->stdout, $count, '~/.config/greple/greplerc over ~/.greplerc');
 

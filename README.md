@@ -1658,8 +1658,9 @@ interpreted as a bare word.
 
 - **--norc**
 
-    Do not read the startup file (see ["ENVIRONMENT and STARTUP FILE"](#environment-and-startup-file)).  This option has to be
-    placed before any other options including `-M` module options.
+    Do not read the startup file (see ["ENVIRONMENT and STARTUP FILE"](#environment-and-startup-file)).
+    This option has to be placed before any other options including
+    `-M` module options.
     Setting `GREPLE_NORC` environment has the same effect.
 
 - **--error**=_action_
@@ -1781,8 +1782,8 @@ interpreted as a bare word.
 
 - **GETOPTEX\_NO\_USER\_SETTINGS**
 
-    The startup file is not processed either when this variable has
-    `greple` in it, or is `1` or `*`.  See
+    The startup file is not processed either when this variable names
+    `greple` in its list of program names, or is `1` or `*`.  See
     ["ENVIRONMENT" in Getopt::EX::Long](https://metacpan.org/pod/Getopt%3A%3AEX%3A%3ALong#ENVIRONMENT).
 
 - **GREPLE\_PARALLEL\_THRESHOLD**
@@ -1809,8 +1810,8 @@ Before starting execution, **greple** reads the startup file:
 
 When it does not exist, `~/.config/greplerc` or `~/.greplerc` is
 read instead, the first one found.  `~/.config` is
-`$XDG_CONFIG_HOME` when it is set.  Following directives can be
-used.
+`$XDG_CONFIG_HOME` when it is set and not empty.  Following
+directives can be used.
 
 - **option** _name_ string
 

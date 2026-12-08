@@ -25,7 +25,8 @@ If more compilicated file filtering is required, combine with
 B<-Mselect> module.
 
 You can use B<--dig> option without module declaration by setting it
-as autoload module in your F<~/.greplerc>.
+as autoload module in your startup file
+(F<~/.config/greple/greplerc>).
 
     autoload -Mdig --dig --git
 
