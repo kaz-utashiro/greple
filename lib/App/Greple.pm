@@ -11,11 +11,11 @@ greple - extensible grep with lexical expression and region handling
 
 =head1 VERSION
 
-Version 10.05
+Version 10.06
 
 =cut
 
-our $VERSION = '10.05';
+our $VERSION = '10.06';
 
 =head1 AUTHOR
 

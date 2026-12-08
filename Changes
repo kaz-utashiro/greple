@@ -2,6 +2,13 @@ Revision history for Perl application 'greple'.
 
 {{$NEXT}}
 
+10.06 2026-12-08T15:53:42Z
+
+    - Read the startup file from ~/.config/greple/greplerc or
+      ~/.config/greplerc as well, before ~/.greplerc.  Require
+      Getopt::EX 4.00.
+    - Update the documents of --max-count and of the known issues.
+
 10.05 2026-07-02T16:01:44Z
 
     - Add -P (--parallel) option to search multiple patterns in

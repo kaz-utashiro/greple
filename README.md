@@ -5,7 +5,7 @@ greple - extensible grep with lexical expression and region control
 
 # VERSION
 
-Version 10.05
+Version 10.06
 
 # SYNOPSIS
 
